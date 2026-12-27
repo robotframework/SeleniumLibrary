@@ -255,12 +255,12 @@ class TableElementKeywords(LibraryComponent):
 
     def _find_by_row(self, table_locator, row, content):
         position = self._index_to_position(row)
-        locator = f"//tr[{position}]"
+        locator = f"xpath:.//tr[{position}]"
         return self._find(table_locator, locator, content)
 
     def _find_by_column(self, table_locator, col, content):
         position = self._index_to_position(col)
-        locator = f"//tr//*[self::td or self::th][{position}]"
+        locator = f"xpath:.//tr//*[self::td or self::th][{position}]"
         return self._find(table_locator, locator, content)
 
     def _index_to_position(self, index):
