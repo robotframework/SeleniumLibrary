@@ -31,6 +31,11 @@ Should Give Error Message When Content Not Found In Table Row
     ...    Table 'simpleTable' row 2 did not contain text 'simpleTable_B3'.
     ...    Table Row Should Contain    simpleTable    2    simpleTable_B3
 
+Should Ignore Text In Another Table's Row
+    Run Keyword And Expect Error
+    ...    Table 'simpleTable' row 2 did not contain text 'simpleTableName_B2'.
+    ...    Table Row Should Contain    simpleTable    2    simpleTableName_B2
+
 Should Give Error Message When Row Number Out Of Bounds
     Run Keyword And Expect Error
     ...    Table 'simpleTable' row 20 did not contain text 'simpleTable_B3'.
