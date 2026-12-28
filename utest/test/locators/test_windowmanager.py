@@ -82,6 +82,17 @@ class WindowManagerTests(unittest.TestCase):
         manager.select("url=http://localhost/page2.html")
         assert manager.driver.current_window.name == "win2"
 
+    def test_select_by_url_when_window_identity_script_returns_none(self):
+        manager = WindowManagerWithMockBrowser(
+            {"name": "win1", "title": "Title 1", "url": "http://localhost/page1.html"},
+            {"name": "win2", "title": "Title 2", "url": "http://localhost/page2.html"},
+        )
+        manager.driver.execute_script = lambda script: None
+
+        manager.select("url=http://localhost/page2.html")
+
+        assert manager.driver.current_window.name == "win2"
+
     def test_select_by_url_with_multiple_matches(self):
         manager = WindowManagerWithMockBrowser(
             {"name": "win1", "title": "Title 1", "url": "http://localhost/page1.html"},

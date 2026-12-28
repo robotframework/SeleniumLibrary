@@ -199,13 +199,11 @@ class WindowManager(ContextAware):
 
     def _get_current_window_info(self):
         try:
-            window_id, name = self.driver.execute_script(
-                "return [ window.id, window.name ];"
-            )
+            identity = self.driver.execute_script("return [ window.id, window.name ];")
         except WebDriverException:
-            # The webdriver implementation doesn't support Javascript so we
-            # can't get window id or name this way.
-            window_id = name = None
+            identity = None
+        # Firefox may also return null if navigation interrupts the script.
+        window_id, name = identity if identity is not None else (None, None)
         return WindowInfo(
             self.driver.current_window_handle,
             window_id if window_id is not None else "undefined",
